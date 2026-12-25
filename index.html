@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Playground Labs</title><style>body{font:18px/1.5 system-ui,sans-serif;background:#fff9ed;color:#25243a;margin:0}main{max-width:740px;margin:auto;padding:28px 18px}h1{font-size:clamp(36px,6vw,54px);color:#392864;line-height:1.1}nav{display:grid;gap:16px;margin:30px 0}nav a{display:block;padding:20px;border:2px solid #392864;border-radius:18px;color:#25243a;background:#f5e5ff;text-decoration:none}nav a:hover,a:focus-visible{outline:3px solid #392864;outline-offset:3px}nav a:nth-child(2){background:#dceddf}nav a:nth-child(3){background:#fff0c9}strong{display:block;font-size:23px}footer{font-size:15px}p{margin:12px 0}.sue-meet{display:grid;grid-template-columns:minmax(120px,200px) 1fr;align-items:start;gap:24px;margin:32px 0;padding:20px;background:#fffdf7;border:2px solid #392864;border-radius:18px}.sue-meet-art{aspect-ratio:1;background:#f5e6cc url(improv/assets/coach-sue-character.webp) 43.4% 26.5%/400% auto no-repeat;border-radius:20px;border:2px solid #392864}.sue-meet h2{color:#392864;margin-top:0;line-height:1.2}.sue-quote{font-weight:700;color:#392864}@media(max-width:640px){.sue-meet{grid-template-columns:1fr}.sue-meet-art{width:130px}}.sue-welcome{display:flex;align-items:center;gap:clamp(1rem,3vw,2.4rem);padding:clamp(1.1rem,3vw,2rem);margin-top:1.25rem;border:2px solid var(--green);border-radius:20px;background:var(--light);box-shadow:3px 4px 0 var(--green)}
+.sue-portrait{width:112px;aspect-ratio:1;flex:none;border:2px solid #a76b4c;border-radius:15px;background:#f5e6cc url(improv/assets/coach-sue-character.webp) 43.4% 26.5%/400% auto no-repeat}
+.sue-welcome-copy{flex:1;min-width:0}
+.sue-welcome-copy p{color:var(--copy);max-width:65ch}
+.sue-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem;margin-top:1rem}
+.sue-actions .primary,.sue-outline{min-height:46px;font-size:1rem;padding:.7em 1.15em}
+.sue-outline{border:1.6px solid var(--green);color:var(--green);border-radius:100px;text-align:center}
+.sue-outline:hover{background:var(--sheet)}
+.sue-text-link{font-weight:700;text-decoration:underline;text-underline-offset:.22em;min-height:44px;display:inline-flex;align-items:center;color:var(--green)}
+.sue-return{font-size:.9rem;margin-top:.6rem}
+.sue-card-note{position:relative;z-index:1;border-top:1px solid currentColor;margin-top:1rem;padding-top:.4rem}
+.sue-card-note summary{cursor:pointer;font-weight:700;min-height:44px;display:list-item;align-content:center}
+.sue-card-note p{font-size:.96rem;flex:none;margin-top:.45em}
+.sue-dialog{width:min(92%,35rem);padding:clamp(18px,3vw,30px)}
+.sue-dialog-intro{display:flex;align-items:center;gap:1rem;margin-top:1.2rem}
+.sue-dialog-intro .sue-portrait{width:76px}
+.sue-dialog-intro small{font-weight:700;color:var(--copy);font-size:.9rem}
+.sue-dialog-intro h3{margin-top:.22rem;font-size:clamp(1.35rem,4vw,1.75rem)}
+.sue-dialog .sue-actions{justify-content:space-between}
+.sue-dialog fieldset{min-width:0;border:0;margin:1rem 0;padding:0}
+.sue-dialog legend{font-weight:800;margin-bottom:.5rem}
+.sue-dialog label{justify-content:flex-start;min-height:44px}
+.sue-dialog input[type=radio]{width:1.2rem;height:1.2rem;accent-color:var(--green);flex:none}
+.sue-dialog .sue-result{border:1px solid var(--line);padding:1rem;border-radius:14px;background:var(--light)}
+.sue-dialog button:disabled{opacity:.55;cursor:not-allowed}
+.sue-dialog [tabindex="-1"]:focus{outline:none}
+.sue-dialog .sue-result{margin-top:.8rem}
+:root{--green:#392864;--light:#f5e5ff;--sheet:#fffdf7;--copy:#25243a;--line:#b5a6d2}.sue-welcome h2{margin:0;color:#392864;font-size:1.6rem}.sue-actions button,.sue-outline{font:inherit;cursor:pointer;background:#fffdf7}.sue-actions .primary{background:#392864;color:white;border:2px solid #392864;border-radius:100px;text-align:center}.sue-actions button:focus-visible,.close:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #392864;outline-offset:3px}.release-card{padding:0 20px 10px;border:2px solid #392864;border-radius:18px;background:#f5e5ff}.release-card:nth-child(2){background:#dceddf}.release-card:nth-child(3){background:#fff0c9}.release-card a{background:transparent!important;border:0;padding:20px 0 8px}.release-card strong:not(.launch strong){display:inline;font-size:inherit}.sue-card-note{margin-top:0}.sue-card-note p strong{display:inline;font-size:inherit}.sue-dialog{box-sizing:border-box;border:2px solid #392864;border-radius:20px;color:#25243a;background:#fffdf7;max-height:92vh;overflow:auto}.sue-dialog::backdrop{background:#25243a99}.dialog-title{display:flex;gap:12px;align-items:center;justify-content:space-between}.dialog-title h2{margin:0;font-size:1.4rem;color:#392864}.close{font:inherit;min-width:44px;min-height:44px;border:1px solid #392864;border-radius:50%;background:white;cursor:pointer}.sue-dialog label{display:flex;gap:12px;align-items:center;border:1px solid #b5a6d2;border-radius:10px;padding:10px;margin:8px 0;cursor:pointer}.sue-dialog .sue-portrait{width:76px}.sue-dialog h3{margin:0}.sue-dialog .sue-actions button{flex:0 1 auto}@media(max-width:640px){.sue-welcome{align-items:flex-start;flex-direction:column;gap:.75rem}.sue-welcome .sue-portrait{width:90px}.sue-welcome .sue-actions{align-items:stretch}.sue-welcome .sue-actions button{width:100%}.sue-dialog .sue-actions{justify-content:flex-start}.sue-dialog .sue-actions button{flex:1 1 auto}}</style></head><body><main><h1>Playground Labs</h1><p>Come explore and play. Choose a playground below. Participate, observe or pass; reflection is always optional.</p><section class="sue-welcome" aria-labelledby="sue-welcome-title">
+    <div class="sue-portrait" role="img" aria-label="Coach Sue, smiling in her teal shirt"></div>
+    <div class="sue-welcome-copy">
+      <h2 id="sue-welcome-title">Hey, I’m Coach Sue.</h2>
+      <p>New here? I’ll show you around. Choose something that fits your day, or simply come here to play. There’s more than one way to play.</p>
+      <div class="sue-actions">
+        <button type="button" class="primary" data-sue-open="tour">Come Explore with Sue</button>
+        <button type="button" class="sue-outline" data-sue-open="choose">Help me choose</button>
+        <a class="sue-text-link" href="#meet-sue">Meet Sue</a>
+      </div>
+      <p class="sue-return" id="sue-return" hidden>Welcome back! You can revisit the tour any time.</p>
+    </div>
+  </section><nav id="playgrounds" aria-label="Explore the playgrounds"><article class="release-card" id="improv"><a class="launch" href="improv/"><strong>1. Improv &amp; Stranded</strong>Explore games, prompts and ten interactive fictional adventures.</a><details class="sue-card-note">
+          <summary>Sue’s Tips &amp; Twists</summary>
+          <p><strong>Tip:</strong> Model a mistake first. The goal is shared play, not a perfect performance.</p>
+          <p><strong>Twist:</strong> Try a familiar game without speaking, or switch roles halfway through.</p>
+        </details></article><article class="release-card" id="group"><a class="launch" href="group/"><strong>2. Group Playground</strong>Find activities, build a session and explore facilitator tools.</a><details class="sue-card-note">
+          <summary>Sue’s Tips &amp; Twists</summary>
+          <p><strong>Tip:</strong> Plan for flexibility. A quieter or shorter activity can still be a good session.</p>
+          <p><strong>Twist:</strong> Ask the group what they would change before planning the next session.</p>
+        </details></article><article class="release-card" id="regulation"><a class="launch" href="https://sleavitt40-bit.github.io/Regulation-Playground/"><strong>3. Regulation Playground</strong>Try gentle, optional activities for connection and comfort.</a><details class="sue-card-note">
+          <summary>Sue’s Tips &amp; Twists</summary>
+          <p><strong>Tip:</strong> Offer a choice of quiet, movement or simply sitting nearby. What feels helpful varies.</p>
+          <p><strong>Twist:</strong> Try a seated version of a movement activity, or let each person choose their own pace.</p>
+        </details></article></nav><section class="sue-meet" id="meet-sue" aria-labelledby="meet-sue-title">
+    <div class="sue-meet-art" role="img" aria-label="Coach Sue, smiling in her teal shirt"></div>
+    <div>
+      <h2 id="meet-sue-title">About the Creator · Meet Sue</h2>
+      <p>Hi, I'm Susan, the creator of Playground Labs. Coach Sue is my illustrated alter ego, here to help you explore, experiment and discover new ways to connect through play.</p>
+      <p>For more than three decades, I've worked alongside people from many different walks of life. My journey has taken me through emergency medical services, disability support and program leadership, residential youth care, wilderness-based addictions treatment, school counselling and youth mental health. I currently work as a Mental Health Aide and Facility Support Dog Handler.</p>
+      <p>I hold a diploma in Applied Psychology and Counselling, with additional training in trauma-informed practice, brain development and crisis intervention.</p>
+      <p>Throughout my career, I've learned that behaviour has a purpose, connection matters, and some of our most meaningful learning happens when we're actively experiencing something together.</p>
+      <p>Playground Labs grew out of that belief. It brings together my passion for experiential learning, improv, creativity, emotional literacy and the power of human connection.</p>
+      <p>I wanted to create the kind of resource I would love to have at my fingertips: practical, adaptable activities that spark curiosity, encourage participation and make learning enjoyable without making it feel like another assignment.</p>
+      <p>I believe in making room for individuality, offering choices, embracing mistakes and never underestimating the value of a good laugh.</p>
+      <p>I believe that play is not something we outgrow. It is something we can rediscover.</p>
+      <p class="sue-quote">“There’s more than one way to play.”</p>
+    </div>
+  </section><footer><p>For educational and recreational exploration, not therapy, diagnosis, medical advice, crisis response or a substitute for professional care. Not clinically validated as a program; no outcomes are promised. Check the activity, materials and setting before use. No workplace or healthcare organization affiliation or endorsement is implied.</p><p>Do not enter names, identifying youth information or clinical notes. Features that save information use your browser; existing saved data in other versions is not automatically transferred. GitHub Pages logs visitor IP addresses for security purposes.</p><section id="sources" aria-labelledby="sources-heading"><h2 id="sources-heading">Source acknowledgments</h2><p>Many improvisation and experiential games are shared traditions. Playground Labs does not claim ownership of their underlying mechanics. Activity instructions and adaptations are written as local variations. The following resources provide background or related versions; their inclusion does not imply endorsement or permission to reproduce their material.</p><ul><li>University of Texas at Austin, Drama-Based Pedagogy: <a href="https://dbp.theatredance.utexas.edu/teaching-strategies/yes-and">Yes, AND</a>, <a href="https://dbp.theatredance.utexas.edu/teaching-strategies/zip-zap-zop">Zip Zap Zop</a>, <a href="https://dbp.theatredance.utexas.edu/teaching-strategies/who-started-motion">Who Started the Motion?</a>, <a href="https://dbp.theatredance.utexas.edu/teaching-strategies/mirrors">Mirrors</a>, <a href="https://dbp.theatredance.utexas.edu/teaching-strategies/machines">Machines</a>, and <a href="https://dbp.theatredance.utexas.edu/teaching-strategies/yee-haw">Yee Haw</a>.</li><li>Trinity College London: <a href="https://learn.trinitycollege.co.uk/hubfs/Trinity%20Drama%20Games%20Resources/Drama%20games%20-%20Yee-ha%21.pdf">Yee-ha! warm-up resource</a>.</li><li>Hoopla Impro: <a href="https://www.hooplaimpro.com/sound-ball">Sound Ball</a>.</li><li>Kenn Adams: creator of the Story Spine method; <a href="https://www.aerogrammestudio.com/2013/06/05/back-to-the-story-spine/">Back to the Story Spine</a>. Playground Labs uses independently worded story-building prompts.</li></ul></section></footer></main><dialog class="sue-dialog" id="sue-guide" aria-labelledby="sue-dialog-title">
+  <div class="dialog-title"><h2 id="sue-dialog-title">Come Explore with Sue</h2><button type="button" class="close" data-sue-close aria-label="Close Sue’s guide">×</button></div>
+  <div class="sue-dialog-intro"><div class="sue-portrait" aria-hidden="true"></div><div><small id="sue-step"></small><h3 id="sue-heading" tabindex="-1"></h3></div></div>
+  <div id="sue-content"></div>
+  <div id="sue-controls" class="sue-actions"></div>
+</dialog><script src="coach-sue.js"></script></body></html>

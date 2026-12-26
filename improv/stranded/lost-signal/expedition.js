@@ -267,11 +267,11 @@ function renderPuzzle(c,m,readOnly){
  c.append(p);
 }
 const END_SEQUENCE={
- rescue:[['The beacon guides the rescue','The boat finds the marked approach.','james','excited'],['Everyone aboard','All three researchers are counted and the warning is sent.','jade','excited'],['The coast is safer','Your crew watches the island fall behind them.','frankie','excited']],
- escape:[['The boat reaches the island','The crew follows the safe rescue route.','river','encouraging'],['Everyone aboard','The people are safe; the weather archive remains behind.','jamie','encouraging'],['Another expedition awaits','The mainland plans a return once the storm passes.','sue','encouraging']],
+ rescue:[['The beacon guides the rescue','The boat finds the marked approach.','james','determined'],['Everyone aboard','All three researchers are counted and the warning is sent.','jade','excited'],['The coast is safer','Your crew watches the island fall behind them.','frankie','encouraging']],
+ escape:[['The boat reaches the island','The crew follows the safe rescue route.','river','encouraging'],['Everyone aboard','The people are safe; the weather archive remains behind.','jamie','encouraging'],['Another expedition awaits','The mainland plans a return once the storm passes.','sue','thinking']],
  warning:[['Warning transmitted','The mainland receives the storm warning.','jade','determined'],['Shelter through the storm','The crew waits for the next rescue window.','gabe','comfort'],['A second boat arrives','The crew can finally leave the island safely.','james','encouraging']],
  shelter:[['Retreat to shelter','The first crossing is unsafe. The crew regroups.','lena','determined'],['The night passes','Everyone waits together until the sea calms.','gabe','comfort'],['Dawn rescue','The rescue crew returns and takes everyone home.','jamie','encouraging']],
- allies:[['A familiar boat appears','The fishing crew returns because of your earlier cooperation.','kyle','excited'],['Two crews join forces','Both boats coordinate the researcher pickup and warning.','jordan','excited'],['Everyone reaches safety','The crews celebrate together as the island fades behind them.','gabe','excited']]
+ allies:[['A familiar boat appears','The fishing crew returns because of your earlier cooperation.','kyle','excited'],['Two crews join forces','Both boats coordinate the researcher pickup and warning.','jordan','thinking'],['Everyone reaches safety','The crews celebrate together as the island fades behind them.','gabe','excited']]
 };
 function rescueSequence(c,m){
  if(!m.ending||!END_SEQUENCE[m.ending]){endingArt(c,m.art);if(m.art)cast(c,m.art.speaker,m.art.quote,m.art.pose);return}

@@ -21,9 +21,9 @@ const HUDDLES={
  finale:['Which available rescue plan gets everyone home?','Ask someone to check the researchers, someone to check time and route, and someone to check contact and backup.']
 };
 function specName(k){const s=SPECIALISTS[k];return s?s.name+' · '+s.role:PROS[k][0]+' (original specialist)'}
-function specialistPortrait(k){let s=SPECIALISTS[k],p=el('span',null,'specialist-portrait');p.setAttribute('role','img');p.setAttribute('aria-label',s.name+' the '+s.role);p.style.backgroundPosition=s.pos+'% 25%';return p}
+function specialistPortrait(k){let s=SPECIALISTS[k],p=el('img',null,'specialist-portrait');p.src='../../../visual/art/'+s.name.toLowerCase()+'.webp';p.alt=s.name+' the '+s.role;p.width=160;p.height=160;p.decoding='async';return p}
 function specialistRoster(c){
- const d=el('details',null,'specialist-poster');d.append(el('summary','Meet the six specialists'));let im=el('img');im.src='specialist-poster.png';im.alt='Original illustrated expedition crew: Morgan, Alex, Sam, Charlie, Quinn and Taylor.';im.loading='lazy';d.append(im);c.append(d)
+ const d=el('details',null,'specialist-poster');d.append(el('summary','Meet the six specialists'));const grid=el('div',null,'pl-spec-roster');for(const k of Object.keys(SPECIALISTS)){const f=el('figure');f.append(specialistPortrait(k),el('figcaption',specName(k)));grid.append(f)}d.append(grid);c.append(d)
 }
 function recruitmentCard(g,k,selected,enabled,fn){
  const s=SPECIALISTS[k],b=select(g,s.name+' · '+s.role,s.personality+' · '+s.assist,selected,fn,enabled);b.prepend(specialistPortrait(k));b.classList.add('specialist-select');return b

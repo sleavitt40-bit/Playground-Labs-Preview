@@ -6842,7 +6842,7 @@ const activities=[
     ],
     "review": false,
     "source": "Improv",
-    "adventureLink": "../improv/stranded/lost-signal/"
+    "adventureLink": "../improv/stranded/lost-signal/index.html"
   },
   {
     "id": "strand1",
@@ -6879,7 +6879,7 @@ const activities=[
     ],
     "review": false,
     "source": "Improv",
-    "adventureLink": "../improv/stranded/?world=mountain"
+    "adventureLink": "../improv/stranded/index.html?world=mountain"
   },
   {
     "id": "strand2",
@@ -6916,7 +6916,7 @@ const activities=[
     ],
     "review": false,
     "source": "Improv",
-    "adventureLink": "../improv/stranded/?world=alien"
+    "adventureLink": "../improv/stranded/index.html?world=alien"
   },
   {
     "id": "strand3",
@@ -6953,7 +6953,7 @@ const activities=[
     ],
     "review": false,
     "source": "Improv",
-    "adventureLink": "../improv/stranded/?world=arctic"
+    "adventureLink": "../improv/stranded/index.html?world=arctic"
   },
   {
     "id": "strand4",
@@ -6990,7 +6990,7 @@ const activities=[
     ],
     "review": false,
     "source": "Improv",
-    "adventureLink": "../improv/stranded/?world=city"
+    "adventureLink": "../improv/stranded/index.html?world=city"
   },
   {
     "id": "strand5",
@@ -7027,7 +7027,7 @@ const activities=[
     ],
     "review": false,
     "source": "Improv",
-    "adventureLink": "../improv/stranded/?world=jungle"
+    "adventureLink": "../improv/stranded/index.html?world=jungle"
   },
   {
     "id": "strand6",
@@ -7064,7 +7064,7 @@ const activities=[
     ],
     "review": false,
     "source": "Improv",
-    "adventureLink": "../improv/stranded/?world=spaceship"
+    "adventureLink": "../improv/stranded/index.html?world=spaceship"
   },
   {
     "id": "strand7",
@@ -7101,7 +7101,7 @@ const activities=[
     ],
     "review": false,
     "source": "Improv",
-    "adventureLink": "../improv/stranded/?world=prehistoric"
+    "adventureLink": "../improv/stranded/index.html?world=prehistoric"
   },
   {
     "id": "strand8",
@@ -7138,7 +7138,7 @@ const activities=[
     ],
     "review": false,
     "source": "Improv",
-    "adventureLink": "../improv/stranded/?world=underground"
+    "adventureLink": "../improv/stranded/index.html?world=underground"
   },
   {
     "id": "strand9",
@@ -7175,7 +7175,7 @@ const activities=[
     ],
     "review": false,
     "source": "Improv",
-    "adventureLink": "../improv/stranded/?world=vanished"
+    "adventureLink": "../improv/stranded/index.html?world=vanished"
   }
 ];
 const promptDecks={"Character":["A dragon with stage fright","A retired detective","An overly enthusiastic tour guide","A time traveler","A rookie superhero","A talking cat","A nervous magician","A librarian who collects secrets","A robot learning jokes","A pirate afraid of puddles","A chef who cooks with colors","A friendly ghost","A confused astronaut","A wildlife photographer","An inventor of useless gadgets","A royal messenger","A detective who loses clues","A grumpy fairy","A wizard apprentice","A competitive gardener","A sleepy alien","A museum curator","A weather reporter","A dog who runs a business","A mail carrier from the future","A tiny giant","A circus ringmaster","A mystery novelist","A mountain guide","A celebrity impersonator"],"Relationship":["Two strangers waiting together","Old friends reunited","Rival inventors","A mentor and apprentice","Neighbors who have never met","Two teammates with different plans","A shopkeeper and customer","Siblings planning a surprise","A guide and a visitor","Two explorers sharing a map","A performer and a stage manager","A reporter and an eyewitness","Two people swapping jobs","A captain and a new crew member","A host and unexpected guest","A librarian and a curious reader","Two volunteers at a festival","A designer and a very picky client"],"Location":["A grocery store at midnight","A spaceship lounge","A tiny coffee shop","A castle kitchen","An airport waiting area","A library full of surprises","A campground","A television studio","A floating market","A museum after closing","A train station","A pet grooming salon","A mountain lodge","An underwater hotel","A royal garden","A school for dragons","A moon base","A thrift store","A bakery on Mars","A lost-and-found office","A lighthouse","A movie set","A secret treehouse","A convention for superheroes","A tiny village square","A moving sidewalk","A museum of inventions","A futuristic bus stop","A bowling alley","A giant greenhouse"],"Situation":["You have lost something important","You are preparing a surprise party","You must invent a new holiday","You are solving a silly mystery","You have accidentally swapped jobs","You are rehearsing a talent show","You are opening a business with no customers","You received a letter meant for someone else","You disagree about a ridiculous invention","You have to welcome an unexpected visitor","You must organize a festival in ten minutes","You are trying to teach a robot a new skill","You found a map with a missing piece","You are making a commercial with no product","You are trying to return an impossible item","You must choose a mascot","You are collecting ideas for a parade","You are trying to identify an unusual noise","You are planning a picnic for giants","You must create a new team name"],"Emotion / intention":["Quietly curious","Enthusiastic","Confident but mistaken","Trying to be helpful","Slightly confused","Delighted","Determined","Patient","Suspicious of a sandwich","Overly formal","Trying not to laugh","Proud of a tiny achievement","In a hurry","Hoping to impress","Playfully dramatic","Very relieved","Surprised","Trying to keep a silly secret"],"Opening line":["I can explain everything.","That definitely was not here yesterday.","Whatever you do, do not open that box.","Well, this is awkward.","I think we made a tiny mistake.","You are never going to believe this.","Is this the line for the moon?","I ordered one, not seventeen.","Have you always had that hat?","Good news: the penguins agreed.","I have a very unusual request.","Who put this on the schedule?","We need a new plan.","I thought you were in charge.","That is not my sandwich.","Please tell me this is a rehearsal.","What do you mean it can talk?","I have been practicing this all week.","There is a perfectly reasonable explanation.","I brought snacks for everyone, including the dragon."],"Plot twist":["A mysterious package arrives","Someone can only speak in questions","An unexpected guest arrives","Gravity becomes slightly weaker","The map is upside down","A new rule is announced","The object everyone wants is actually a toy","An important clue is a recipe","The two characters have the same unusual goal","A friendly robot offers help","The event starts much earlier than expected","The missing item was borrowed by a cat","Everyone receives the wrong instructions","A tiny door appears","A message arrives from tomorrow","The prize is not what anyone expected","Someone changes their mind","The room is actually a rehearsal space"],"Prop":["A wooden spoon","A cardboard tube","A scarf","An empty box","A paper crown","A clean sock","A notebook","A toy animal","A plastic cup","A hat","A flashlight","A clothespin","A paper plate","A small towel","A pencil","A bag of imaginary marbles","An envelope","A cardboard key","A pretend remote","A paper map"],"Solo challenge":["Invent three uses for your prop","Tell the story from a pet’s viewpoint","Perform the same line with three different intentions","Describe what happened immediately before the scene","Create a character’s diary entry","Make a one-minute commercial","Draw a map of the setting","Invent a silly problem and three solutions","Play both characters in a conversation","Narrate a silent movie","Create a fictional weather forecast","Write a six-word story"]};

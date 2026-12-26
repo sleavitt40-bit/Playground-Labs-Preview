@@ -107,8 +107,12 @@ const DOG_POSES=['sitting','lying-down','alert','excited','walking','comfort'];
 function poseImage(key,pose,cls='portrait'){
  if(key==='zuri'){return el('span','Zuri',cls+' zuri-text');}
  const name=CAST[key]?.[0]||'Coach Sue', valid=key==='gabe'?DOG_POSES:POSES;
- if(!valid.includes(pose))pose=key==='gabe'?'sitting':'explaining';
- let img=el('img',null,cls);img.src='poses/'+key+'-'+pose+'.webp';img.alt=name+' — '+pose.replace('-',' ');img.width=512;img.height=512;img.decoding='async';return img;
+ if(!valid.includes(pose))pose=key==='gabe'?'sitting':'encouraging';
+ // Reference-sheet label "explaining" is a broad laugh for several characters.
+ // In dialogue, use a restrained attentive expression rather than a generic grin.
+ const restrained={sue:{concerned:'thinking',explaining:'determined'},jamie:{explaining:'encouraging',concerned:'determined'},james:{explaining:'encouraging',concerned:'determined'},kyle:{explaining:'encouraging',concerned:'thinking'},lena:{explaining:'encouraging',concerned:'determined'},jordan:{explaining:'encouraging',concerned:'thinking'},river:{explaining:'thinking',concerned:'determined'},frankie:{explaining:'thinking',concerned:'thinking',determined:'encouraging'},jade:{explaining:'thinking',concerned:'thinking',determined:'thinking'}};
+ pose=restrained[key]?.[pose]||pose;
+ let img=el('img',null,cls);img.src='../../../visual/art/'+(key==='gabe'?'koda':key)+'-'+pose+'.webp';img.alt=name+' — approved character artwork';img.width=512;img.height=512;img.decoding='async';return img;
 }
 function cast(c,key,quote,pose='explaining',extra=''){
  let card=el('div',null,'cast'+(extra?' '+extra:'')),body=el('div',null,'cast-body');
@@ -117,11 +121,11 @@ function cast(c,key,quote,pose='explaining',extra=''){
 function leadFor(s){
  const poses={landing:'determined',injury:'concerned',signal:'thinking',crossing:'concerned',station:'determined',cargo:'thinking',negotiation:'explaining',lookout:'thinking',storm:'concerned',finale:'determined'};
  let pose=poses[state.scene]||'explaining',quote=s.quote;
- if(state.scene==='signal'&&state.log){pose='explaining';quote='We recovered the log. Now let’s put the clues together before we use that one call.'}
+ if(state.scene==='signal'&&state.log){pose='thinking';quote='We recovered the log. Now let’s put the clues together before we use that one call.'}
  if(state.scene==='station'&&state.energy<=1){pose='concerned';quote='We’re running low on energy. Let’s make our next repair count.'}
  if(state.scene==='storm'&&state.helped){pose='determined';quote='We’ve got the researcher with us. Good work! Now what do we need to protect before that boat arrives?'}
  if(state.scene==='finale'&&timeLeft()===0){pose='concerned';quote='Our first window has closed. We still have a safe option. Let’s look at the resources we have.'}
- else if(state.scene==='finale'&&state.contact&&state.route){pose='encouraging';quote='Contact confirmed, route marked. Look what you’ve put together! Which plan gets everyone home?'}
+ else if(state.scene==='finale'&&state.contact&&state.route){pose='determined';quote='Contact confirmed, route marked. Look what you’ve put together! Which plan gets everyone home?'}
  return {pose,quote};
 }
 function lastReaction(){
@@ -137,16 +141,16 @@ function lastReaction(){
  case 'cargo':return {key:'jordan',pose:n.includes('jammed')?'concerned':'excited',quote:n.includes('jammed')?'We lost some time, but we recovered the archive. Keep going.':'The lift worked! That was good teamwork.'};
  case 'negotiation':return {key:'kyle',pose:'encouraging',quote:'We have another crew on our side. That could really matter.'};
  case 'lookout':return {key:'river',pose:n.includes('reef')&&n.includes('corrected')?'concerned':'excited',quote:n.includes('corrected route')?'Good thing the captain spotted the reef. We lost time, but the route is marked.':'We have a safe approach. The boat knows where to go.'};
- case 'storm':return {key:'sue',pose:timeLeft()===0?'concerned':'encouraging',quote:timeLeft()===0?'The time window has closed. Let’s make a safe backup plan.':'We have a plan. Come on, crew, let’s make the final call.'};
+ case 'storm':return {key:'sue',pose:timeLeft()===0?'concerned':'determined',quote:timeLeft()===0?'The time window has closed. Let’s make a safe backup plan.':'We have a plan. Come on, crew, let’s make the final call.'};
  default:return null;
  }
 }
 const FINALE_ART={
- rescue:{cast:[['frankie','excited'],['jade','excited'],['gabe','excited']],speaker:'jade',pose:'excited',quote:'All three researchers are aboard, and the mainland has the warning! We did it.'},
- escape:{cast:[['jamie','encouraging'],['sue','encouraging'],['gabe','comfort']],speaker:'sue',pose:'encouraging',quote:'Everyone is safe. We’ll leave the unfinished mystery for another expedition.'},
+ rescue:{cast:[['frankie','encouraging'],['jade','excited'],['gabe','sitting']],speaker:'jade',pose:'excited',quote:'All three researchers are aboard, and the mainland has the warning! We did it.'},
+ escape:{cast:[['jamie','encouraging'],['sue','thinking'],['gabe','comfort']],speaker:'sue',pose:'encouraging',quote:'Everyone is safe. We’ll leave the unfinished mystery for another expedition.'},
  warning:{cast:[['james','encouraging'],['jade','determined'],['gabe','lying-down']],speaker:'jade',pose:'encouraging',quote:'The coast has our warning. We can wait safely now. That was a smart call.'},
- shelter:{cast:[['jamie','encouraging'],['lena','encouraging'],['gabe','comfort']],speaker:'jamie',pose:'encouraging',quote:'We stayed safe, and the boat came back. Sometimes adapting is the win.'},
- allies:{cast:[['kyle','excited'],['jordan','excited'],['gabe','excited']],speaker:'kyle',pose:'excited',quote:'Two boats, one rescue! That extra teamwork made the difference.'}
+ shelter:{cast:[['jamie','encouraging'],['lena','thinking'],['gabe','comfort']],speaker:'jamie',pose:'encouraging',quote:'We stayed safe, and the boat came back. Sometimes adapting is the win.'},
+ allies:{cast:[['kyle','excited'],['jordan','encouraging'],['gabe','sitting']],speaker:'kyle',pose:'excited',quote:'Two boats, one rescue! That extra teamwork made the difference.'}
 };
 function endingArt(c,art){
  if(!art)return;
@@ -157,7 +161,7 @@ function endingArt(c,art){
 function setup(c){
  if(state.step===0){
  heading(c,'The island is sending a distress call.');
- let intro=el('div',null,'setup-intro');intro.append(el('p','Three researchers are stranded. The beacon has failed. A dangerous storm is coming, and their weather warning could save the mainland. Your crew must find them, restore contact and get everyone home.','story'),el('p','You are the rescue crew. Investigate evidence, combine your supplies and agree on decisions. Speak, draw, point, listen or pass. You decide how to get everyone home.'));c.append(intro);cast(c,'sue','Let’s see what this crew can pull off! Choose a difficulty, pack your supplies, then get ready to think on your feet.','excited');
+ let intro=el('div',null,'setup-intro');intro.append(el('p','Three researchers are stranded. The beacon has failed. A dangerous storm is coming, and their weather warning could save the mainland. Your crew must find them, restore contact and get everyone home.','story'),el('p','You are the rescue crew. Investigate evidence, combine your supplies and agree on decisions. Speak, draw, point, listen or pass. You decide how to get everyone home.'));c.append(intro);cast(c,'sue','Let’s see what this crew can pull off! Choose a difficulty, pack your supplies, then get ready to think on your feet.','determined');
  const old=load();if(old){let resume=el('div',null,'challenge');resume.append(el('strong',old.ending?'Saved ending':'Saved expedition'),el('p',MODES[old.mode][0]+' · '+LENGTHS[old.length][0]));btn(resume,old.ending?'View last ending':'Resume expedition',null,()=>{state=old;render(true)},true,'primary');c.append(resume)}
  c.append(el('h3','Difficulty'));let modes=el('div',null,'mode');Object.entries(MODES).forEach(([k,[n,cap,crew,,desc]])=>select(modes,n,cap+' supplies · '+crew+' specialist'+(crew===1?'':'s')+'. '+desc,state.mode===k,()=>{state.mode=k;state.pack=[];state.team=[];render()}));c.append(modes,el('h3','Adventure length'));let lengths=el('div',null,'mode');Object.entries(LENGTHS).forEach(([k,[n,t]])=>select(lengths,n,t+' · '+({quick:'Essential mission',full:'Extra encounters',epic:'More encounters'}[k]),state.length===k,()=>{state.length=k;render()}));c.append(lengths,el('h3','How are you playing?'));const play=el('div',null,'mode');select(play,'Group expedition','Talk through one question, then choose as a crew.',groupMode(),()=>{state.huddleMode='group';render()});select(play,'Individual expedition','Make your own decisions.',!groupMode(),()=>{state.huddleMode='solo';render()});c.append(play);const a=el('div',null,'actions');btn(a,'Choose equipment',null,()=>{state.step=1;render(true)},true,'primary');c.append(a);
  }else if(state.step===1){
@@ -182,7 +186,7 @@ function publicModel(){
 function share(m){try{localStorage.setItem(DISPLAY,JSON.stringify(m));channel?.postMessage(m)}catch{}}
 function showModel(c,m,readOnly=false){
  c.replaceChildren();c.className='card scene';if(m.type==='waiting'){heading(c,'Waiting for the expedition to begin');c.append(el('p','Your facilitator is choosing the mission and supplies.','story'));return}
- if(m.type==='end'){c.classList.add('scene-ending');c.append(el('div','Expedition complete','eyebrow'));heading(c,m.title);c.append(el('p',m.story,'story'));rescueSequence(c,m);let recap=el('details',null,'end-recap');recap.append(el('summary','How our choices shaped the ending'));let ul=el('ul');m.history.forEach(h=>ul.append(el('li',h)));recap.append(ul);c.append(recap);if(!readOnly){let a=el('div',null,'actions');btn(a,'Play a different expedition',null,()=>{let newVariant=(state.variant+1)%variants.length;state=fresh(newVariant);render(true)},true,'primary');btn(a,'Return to adventures',null,()=>location.assign('../'),true,'secondary');c.append(a)}return}
+ if(m.type==='end'){c.classList.add('scene-ending');c.append(el('div','Expedition complete','eyebrow'));heading(c,m.title);c.append(el('p',m.story,'story'));rescueSequence(c,m);let recap=el('details',null,'end-recap');recap.append(el('summary','How our choices shaped the ending'));let ul=el('ul');m.history.forEach(h=>ul.append(el('li',h)));recap.append(ul);c.append(recap);if(!readOnly){let a=el('div',null,'actions');btn(a,'Play a different expedition',null,()=>{let newVariant=(state.variant+1)%variants.length;state=fresh(newVariant);render(true)},true,'primary');btn(a,'Return to adventures',null,()=>location.assign('../index.html'),true,'secondary');c.append(a)}return}
  c.append(el('div',m.chapter,'chapter'),el('p',m.status.time+' time blocks · '+m.status.energy+' energy · '+m.status.pack.filter(x=>!x.endsWith('(spent)')).length+' supplies left','mobile-status'),el('div',m.kind,'label'));heading(c,m.title);c.append(el('p',m.story,'story'));if(m.kind==='Plot twist')c.classList.add('scene-twist');if(m.kind.includes('clue')||m.kind.includes('logic'))c.classList.add('scene-riddle');
  if(m.notice)c.append(el('p',m.notice,'feedback'));
  if(m.map)renderMap(c,m.map,readOnly);
@@ -206,7 +210,7 @@ function showModel(c,m,readOnly=false){
  if(m.work){renderPuzzle(c,m,readOnly)}
  else{if(!m.huddle?.enabled)c.append(el('h3','What will you do?'));groupDecisionChoices(c,m,readOnly)}
  if(!readOnly){let d=el('details',null,'facilitator');d.append(el('summary','Coach Sue · Optional facilitator guidance'));
-  cast(d,'sue','Give everyone a moment to think. Invite different ideas and choose when the group is ready. Speaking, pointing, drawing and passing are all fine.','encouraging');
+  cast(d,'sue','Give everyone a moment to think. Invite different ideas and choose when the group is ready. Speaking, pointing, drawing and passing are all fine.','thinking');
   d.append(el('p',HUDDLES[m.scene]?.[1]||'Ask the crew to compare their options.'));
   let hint=el('details',null,'private-hint');hint.append(el('summary','Reveal private solution hint'),el('p',scene().hint));d.append(hint);
   if(NUDGES[state.scene]&&!(state.hints||[]).includes(state.scene)){btn(d,'Offer a crew hint',state.mode==='expert'?'Costs one fictional time block.':'No resource cost.',()=>{state.hints??=[];state.hints.push(state.scene);if(state.mode==='expert')cost();render()},true,'secondary')}

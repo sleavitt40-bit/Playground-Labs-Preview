@@ -1,0 +1,24 @@
+/* Playground Labs: shared visual identity, no runtime dependency. */
+:root{--pl-ink:#243b3a;--pl-teal:#235c55;--pl-cream:#fff9e9;--pl-gold:#e7b65b;--pl-radius:17px}
+.pl-back{display:inline-flex;align-items:center;gap:6px;font:700 14px/1.35 system-ui,sans-serif;color:inherit;min-height:44px;padding:9px 13px;text-decoration:underline;text-underline-offset:3px;max-width:100%}
+.pl-portrait{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid #3f5a5066;background:#f7e9ca}
+.pl-faces{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;margin:12px 0;max-width:100%}
+.pl-faces figure{flex:0 1 88px;min-width:0;margin:0;display:grid;gap:5px}
+.pl-faces figcaption{font:700 12px/1.2 system-ui,sans-serif;text-align:center;overflow-wrap:anywhere}
+.pl-cast-hero .pl-faces figure{flex:0 1 105px}
+.pl-cast-hero{min-width:0;align-self:center}
+.pl-kicker{text-transform:uppercase;font:800 11px/1.3 system-ui,sans-serif;letter-spacing:.12em}
+.pl-note{font-size:14px;line-height:1.45}
+.pl-brand{font-weight:800;letter-spacing:.025em}
+.pl-section{padding:14px 17px;border:1px solid #789b8f80;border-radius:var(--pl-radius);margin:12px 0}
+.pl-section>summary{cursor:pointer;font-weight:750;min-height:44px;display:flex;align-items:center}
+.pl-hub-linkbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px}
+.pl-spec-roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px}
+.pl-spec-roster figure{margin:0;display:grid;gap:5px}.pl-spec-roster figcaption{font-size:13px;font-weight:750;text-align:center}
+.pl-activity-theme{border-top:4px solid var(--pl-gold)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c47713;outline-offset:3px}
+@media(max-width:620px){.pl-faces{gap:7px}.pl-faces figure{flex-basis:64px}.pl-cast-hero .pl-faces figure{flex-basis:76px}.pl-faces figcaption{font-size:11px}.pl-back{font-size:13px;padding:7px 9px}.pl-section{padding:10px 12px}}
+@media print{.pl-back,.pl-hub-linkbar,.pl-cast-hero,.pl-section{display:none!important}}
+@media(prefers-reduced-motion:reduce){.pl-faces *, .pl-portrait{animation:none!important;transition:none!important}}
+/* Approved individual reference poses, not staged group-scene artwork. */
+.pl-portrait[data-intro-pose]{object-fit:contain!important;background:#f7e9ca;object-position:center}
